@@ -1,0 +1,66 @@
+
+contract_name: superstore_sales_data_contract
+version: 1.0
+
+producer:
+  name: Data Analyst
+  responsibility: Provide clean and validated sales data
+
+consumer:
+  name: BI Dashboard
+  responsibility: Use validated data for business reporting
+
+dataset:
+  name: Superstore Sales
+  format: CSV
+  primary_identifier: Order ID
+
+quality_rules:
+  - column: Order ID
+    rule: Must not be null
+
+  - column: Sales
+    rule: Must not be null and must be greater than or equal to zero
+
+  - column: Quantity
+    rule: Must be greater than zero
+
+  - column: Discount
+    rule: Must be between 0 and 1
+
+  - column: Order Date
+    rule: Must contain valid dates
+
+  - column: Ship Date
+    rule: Must contain valid dates
+
+
+privacy:
+  customer_id:
+    classification: Indirect identifier
+    protection: Tokenisation
+
+  customer_name:
+    classification: Direct identifier
+    protection: Masking
+
+  city:
+    classification: Location information
+    protection: Restrict access where necessary
+
+  state:
+    classification: Location information
+    protection: Restrict access where necessary
+
+  postal_code:
+    classification: Indirect identifier
+    protection: Masking or generalisation
+
+  business_data:
+    columns:
+      - Sales
+      - Quantity
+      - Discount
+      - Profit
+    classification: Business information
+    protection: Role-based access
